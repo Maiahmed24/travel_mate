@@ -6,6 +6,8 @@ import 'auth_screen.dart';
 import 'home_screen.dart';
 import 'destination_details_screen.dart';
 import 'ai_chat_screen.dart';
+import 'booking_screen.dart';
+import 'bookings_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/welcome',
@@ -32,6 +34,17 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/assistant',
       builder: (context, state) => const AiChatScreen(),
+    ),
+    GoRoute(
+      path: '/booking',
+      builder: (context, state) {
+        final data = state.extra as Map<String, dynamic>;
+        return BookingScreen(data: data);
+      },
+    ),
+    GoRoute(
+      path: '/bookings',
+      builder: (context, state) => const BookingsScreen(),
     ),
   ],
 );

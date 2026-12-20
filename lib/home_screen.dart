@@ -87,7 +87,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final favorites = getFavorites(favoritesAsync);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: selectedIndex != 0
+          ? null
+          : AppBar(
         title: const Text(
           'Travel Mate',
           style: TextStyle(
@@ -102,6 +104,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             },
             icon: const Icon(Icons.smart_toy_outlined),
             tooltip: 'AI Travel Assistant',
+          ),
+          IconButton(
+            onPressed: () {
+              context.push('/bookings');
+            },
+            icon: const Icon(Icons.confirmation_number_outlined),
+            tooltip: 'My bookings',
           ),
           IconButton(
             onPressed: () {
@@ -295,10 +304,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.all(10),
                 gridDelegate:
                 const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4,
+                  crossAxisCount: 3,
                   crossAxisSpacing: 8,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.72,
+                  childAspectRatio: 0.8,
                 ),
                 itemCount: filteredCountries.length,
                 itemBuilder: (context, index) {
@@ -385,7 +394,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 11,
+                                fontSize: 12,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -395,7 +404,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                fontSize: 9,
+                                fontSize: 10,
                                 color: Colors.blueGrey,
                               ),
                             ),

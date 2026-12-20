@@ -1,5 +1,6 @@
 
 import 'package:dio/dio.dart';
+import 'places_section.dart';
 import 'package:flutter/material.dart';
 
 class DestinationDetailsScreen extends StatefulWidget {
@@ -734,6 +735,8 @@ class _DestinationDetailsScreenState
             ),
             const SizedBox(height: 25),
             buildWeatherSection(),
+            const SizedBox(height: 25),
+            PlacesSection(country: countryName),
             const SizedBox(height: 25),
             const Text(
               'Country Information',

@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -19,11 +19,12 @@ class _AuthScreenState extends State<AuthScreen> {
   bool isLogin = true;
   bool obscurePassword = true;
 
-  String? registeredName;
-  String? registeredEmail;
-  String? registeredPassword;
+  // Demo only: the account is saved on this device without encryption.
+  static const String nameKey = 'account_name';
+  static const String emailKey = 'account_email';
+  static const String passwordKey = 'account_password';
 
-  void _submitForm() {
+  Future<void> _submitForm() async {
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -31,10 +32,17 @@ class _AuthScreenState extends State<AuthScreen> {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
 
-    if (!isLogin) {
-      registeredName = _nameController.text.trim();
-      registeredEmail = email;
-      registeredPassword = password;
+    final registering = !isLogin;
+    final name = _nameController.text.trim();
+
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+
+    if (registering) {
+      await prefs.setString(nameKey, name);
+      await prefs.setString(emailKey, email);
+      await prefs.setString(passwordKey, password);
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -52,6 +60,9 @@ class _AuthScreenState extends State<AuthScreen> {
 
       return;
     }
+
+    final registeredEmail = prefs.getString(emailKey);
+    final registeredPassword = prefs.getString(passwordKey);
 
     if (registeredEmail == null) {
       ScaffoldMessenger.of(context).showSnackBar(
